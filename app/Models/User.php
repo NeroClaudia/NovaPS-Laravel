@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -26,6 +27,21 @@ class User extends Authenticatable
     public function setPasswordAttribute(string $password): void
     {
         $this->setAttribute('password_hash', $password);
+    }
+
+    public function customerBookings(): HasMany
+    {
+        return $this->hasMany(Booking::class, 'customer_id', 'user_id');
+    }
+
+    public function assignedBookings(): HasMany
+    {
+        return $this->hasMany(Booking::class, 'staff_id', 'user_id');
+    }
+
+    public function reviewedRentalExtensions(): HasMany
+    {
+        return $this->hasMany(RentalExtension::class, 'reviewed_by', 'user_id');
     }
 
     /**
